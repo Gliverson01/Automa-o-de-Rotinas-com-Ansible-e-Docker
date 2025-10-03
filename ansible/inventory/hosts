@@ -1,0 +1,7 @@
+[webservers]
+localhost ansible_connection=local ansible_python_interpreter=/home/ubuntu/infra-automation/ansible/venv/bin/python3
+
+#[servers]
+#server1 ansible_host=your_server_ip_or_hostname
+#server2 ansible_host=your_server_ip_or_hostname
+

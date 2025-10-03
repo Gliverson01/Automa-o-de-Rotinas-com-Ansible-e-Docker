@@ -1,0 +1,21 @@
+---
+- name: Provisionamento de Servidores e Deploy de Aplicação Dockerizada
+  hosts: all
+  become: yes
+  roles:
+    - common
+    - docker
+    - app_deploy
+
+- name: Monitoramento Básico
+  hosts: all
+  become: yes
+  tasks:
+    - name: Executar script de monitoramento
+      ansible.builtin.script: ../scripts/monitor.sh
+      register: monitor_output
+
+    - name: Exibir saída do monitoramento
+      ansible.builtin.debug:
+        var: monitor_output.stdout_lines
+

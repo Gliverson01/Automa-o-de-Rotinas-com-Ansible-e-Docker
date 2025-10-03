@@ -1,0 +1,21 @@
+---
+- name: Copiar arquivos da aplicação Flask para o servidor remoto via raw
+  ansible.builtin.raw:
+    name: sudo cp -r /home/ubuntu/infra-automation/app/flask_app /opt/
+
+- name: Construir imagem Docker da aplicação Flask via raw
+  ansible.builtin.raw:
+    name: sudo docker build -t flask-app /opt/flask_app
+
+- name: Parar container existente se estiver rodando via raw
+  ansible.builtin.raw:
+    name: sudo docker stop flask-app || true
+
+- name: Remover container existente se existir via raw
+  ansible.builtin.raw:
+    name: sudo docker rm flask-app || true
+
+- name: Rodar container Docker da aplicação Flask via raw
+  ansible.builtin.raw:
+    name: sudo docker run -d --name flask-app -p 80:5000 --restart=always flask-app
+
